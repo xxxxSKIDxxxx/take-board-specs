@@ -1,0 +1,28 @@
+{
+  "step": "sfx",
+  "status": "ok",
+  "errors": [],
+  "deviations": [],
+  "retries": 0,
+  "rendered": [
+    {
+      "name": "ButtonClick",
+      "path": "Assets/GeneratedSFX/ButtonClick.wav",
+      "duration_s": 0.08,
+      "peak_db": -0.4
+    },
+    {
+      "name": "StatusCycle",
+      "path": "Assets/GeneratedSFX/StatusCycle.wav",
+      "duration_s": 0.12,
+      "peak_db": -0.4
+    },
+    {
+      "name": "CardSnap",
+      "path": "Assets/GeneratedSFX/CardSnap.wav",
+      "duration_s": 0.08,
+      "peak_db": -0.4
+    }
+  ],
+  "failed": []
+}

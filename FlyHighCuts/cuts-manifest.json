@@ -1,0 +1,98 @@
+{
+  "project": "Take Board (Learn AR with SPECS Round 3)",
+  "source_video": "/workspace/mv-flyhigh-en/output/FlyHigh_EN_MV_16x9_nosubs.mp4",
+  "source_audio": "/workspace/distrokid-flyhigh-en/FlyHigh_English_ver_48k_16bit.wav",
+  "song": "FlyHigh (English ver.) by SKID",
+  "note": "Card order follows the file numbering; cut_03 (VERSE 2) comes after cut_04 (PRE-CHORUS 1) in song time.",
+  "formats": {
+    "png": "960x540 still from the segment",
+    "mp4": "640x360, 24fps, H.264, yuv420p, no audio, 4.0s",
+    "mp3": "44.1kHz, 128kbps stereo, 4.0s, 50ms fade-in/out"
+  },
+  "cuts": [
+    {
+      "index": 1,
+      "section": "INTRO",
+      "start_sec": 2.5,
+      "end_sec": 6.5,
+      "duration_sec": 4.0,
+      "still_time_sec": 5.0,
+      "still_png": "cut_01_intro.png",
+      "video_mp4": "cut_01_intro.mp4",
+      "audio_mp3": "cut_01_intro.mp3",
+      "description": "Predawn seaside station platform: the heroine in a navy coat stands small under a lamp, blue-orange sky over the calm sea."
+    },
+    {
+      "index": 2,
+      "section": "VERSE 1",
+      "start_sec": 20.6,
+      "end_sec": 24.6,
+      "duration_sec": 4.0,
+      "still_time_sec": 22.6,
+      "still_png": "cut_02_verse1.png",
+      "video_mp4": "cut_02_verse1.mp4",
+      "audio_mp3": "cut_02_verse1.mp3",
+      "description": "Blue-lit underpass: she looks back over her shoulder, then walks away past a wall of looming human shadows that seem to hold her back."
+    },
+    {
+      "index": 3,
+      "section": "VERSE 2",
+      "start_sec": 53.5,
+      "end_sec": 57.5,
+      "duration_sec": 4.0,
+      "still_time_sec": 55.5,
+      "still_png": "cut_03_verse2.png",
+      "video_mp4": "cut_03_verse2.mp4",
+      "audio_mp3": "cut_03_verse2.mp3",
+      "description": "Rainy night bus: she sits by a rain-streaked window reading a small paper, neon city lights and a yellow taxi reflected outside."
+    },
+    {
+      "index": 4,
+      "section": "PRE-CHORUS 1",
+      "start_sec": 30.5,
+      "end_sec": 34.5,
+      "duration_sec": 4.0,
+      "still_time_sec": 33.0,
+      "still_png": "cut_04_prechorus.png",
+      "video_mp4": "cut_04_prechorus.mp4",
+      "audio_mp3": "cut_04_prechorus.mp3",
+      "description": "Tunnel exit: she turns toward the camera, then walks into the blazing golden sunrise pouring through the tunnel mouth."
+    },
+    {
+      "index": 5,
+      "section": "CHORUS 1",
+      "start_sec": 46.0,
+      "end_sec": 50.0,
+      "duration_sec": 4.0,
+      "still_time_sec": 48.0,
+      "still_png": "cut_05_chorus1.png",
+      "video_mp4": "cut_05_chorus1.mp4",
+      "audio_mp3": "cut_05_chorus1.mp3",
+      "description": "Golden-hour breakwater: she jumps with arms spread wide against the low sun, coat flying, lens flare."
+    },
+    {
+      "index": 6,
+      "section": "CHORUS 2",
+      "start_sec": 88.0,
+      "end_sec": 92.0,
+      "duration_sec": 4.0,
+      "still_time_sec": 90.0,
+      "still_png": "cut_06_chorus2.png",
+      "video_mp4": "cut_06_chorus2.mp4",
+      "audio_mp3": "cut_06_chorus2.mp3",
+      "description": "Sunset rooftop over the city: she smiles and releases a paper airplane folded from her ticket, which glides over the skyline."
+    },
+    {
+      "index": 7,
+      "section": "OUTRO",
+      "start_sec": 150.0,
+      "end_sec": 154.0,
+      "duration_sec": 4.0,
+      "still_time_sec": 152.0,
+      "still_png": "cut_07_outro.png",
+      "video_mp4": "cut_07_outro.mp4",
+      "audio_mp3": "cut_07_outro.mp3",
+      "description": "Pastel dawn sky: a wide, quiet shot of her small silhouette standing on a hilltop as paper planes drift across the pink-lavender sky."
+    }
+  ]
+}

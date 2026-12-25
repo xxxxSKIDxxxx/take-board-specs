@@ -1,0 +1,80 @@
+- !<AssetImportMetadata/582da1f4-ed2e-4a2c-a244-3111d4ae541a>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> e3d996a7-9a94-440e-89ec-e9cbc462a80f
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> e3d996a7-9a94-440e-89ec-e9cbc462a80f
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 751f6514-7afa-4f29-836c-dbcd8ff0d720
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/751f6514-7afa-4f29-836c-dbcd8ff0d720>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: c1c02e98-4ce4-4e0f-8cb7-a607daff7f3e
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    arcRadiusCm: false
+    boardRoot: false
+    cameraObject: false
+    card01: false
+    card02: false
+    card03: false
+    card04: false
+    card05: false
+    card06: false
+    card07: false
+    cardGapCm: false
+    playStepForwardCm: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - boardRoot: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      cameraObject: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      card01: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      card02: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      card03: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      card04: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      card05: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      card06: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      card07: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      arcRadiusCm: !<float> 160.000000
+      cardGapCm: !<float> 2.000000
+      playStepForwardCm: !<float> 5.000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - // @input SceneObject boardRoot
+    - // @input SceneObject cameraObject
+    - // @input SceneObject card01
+    - // @input SceneObject card02
+    - // @input SceneObject card03
+    - // @input SceneObject card04
+    - // @input SceneObject card05
+    - // @input SceneObject card06
+    - // @input SceneObject card07
+    - // @input float arcRadiusCm = 160
+    - // @input float cardGapCm = 2
+    - // @input float playStepForwardCm = 10

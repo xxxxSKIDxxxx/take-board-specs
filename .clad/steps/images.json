@@ -1,0 +1,20 @@
+{
+  "step": "images",
+  "status": "ok",
+  "errors": [],
+  "deviations": [
+    "SPECS text-to-image returned 1024x1024 square opaque PNGs; the API has no 16:9 aspect-ratio control, so the 16:9 request was carried in the prompt only.",
+    "ChorusWide was regenerated after earlier jobs placed performers on stage; the kept still is an empty rooftop stage with colored wash, open sky, and light haze."
+  ],
+  "retries": 3,
+  "generated": [
+    { "name": "IntroRooftop", "path": "Assets/GeneratedImages/IntroRooftop.png", "bytes": 840791 },
+    { "name": "VerseWindow", "path": "Assets/GeneratedImages/VerseWindow.png", "bytes": 758002 },
+    { "name": "VerseStreet", "path": "Assets/GeneratedImages/VerseStreet.png", "bytes": 1126374 },
+    { "name": "ChorusClose", "path": "Assets/GeneratedImages/ChorusClose.png", "bytes": 973915 },
+    { "name": "ChorusWide", "path": "Assets/GeneratedImages/ChorusWide.png", "bytes": 848084 },
+    { "name": "BridgeRain", "path": "Assets/GeneratedImages/BridgeRain.png", "bytes": 1029243 },
+    { "name": "OutroSkyline", "path": "Assets/GeneratedImages/OutroSkyline.png", "bytes": 794173 }
+  ],
+  "failed": []
+}

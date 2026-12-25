@@ -1,0 +1,68 @@
+- !<AssetImportMetadata/6ff6e8dd-456c-408d-aa49-279041fae291>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 9d8d8717-6eb3-441d-b995-407b733c0b0e
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 9d8d8717-6eb3-441d-b995-407b733c0b0e
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> b24c9583-cef8-4c16-af91-537249d5034d
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/b24c9583-cef8-4c16-af91-537249d5034d>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: c391c627-6385-4059-979c-9b2f3e8b578b
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    card01: false
+    card02: false
+    card03: false
+    card04: false
+    card05: false
+    card06: false
+    card07: false
+    dragSwapThresholdCm: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - card01: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      card02: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      card03: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      card04: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      card05: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      card06: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      card07: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      dragSwapThresholdCm: !<float> 12.000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - // @input SceneObject card01
+    - // @input SceneObject card02
+    - // @input SceneObject card03
+    - // @input SceneObject card04
+    - // @input SceneObject card05
+    - // @input SceneObject card06
+    - // @input SceneObject card07
+    - // @input float dragSwapThresholdCm = 12

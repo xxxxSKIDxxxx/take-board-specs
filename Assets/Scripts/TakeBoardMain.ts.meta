@@ -1,0 +1,98 @@
+- !<AssetImportMetadata/8fc6971b-dc68-4081-904f-3a7b3698d5c5>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 2e3442e7-cf39-4537-a823-81c2e5bab03a
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 2e3442e7-cf39-4537-a823-81c2e5bab03a
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 9ea9de0e-d6e0-49f9-93bb-202a81e2a6cd
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/9ea9de0e-d6e0-49f9-93bb-202a81e2a6cd>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 5973e790-b6a2-43bf-9c51-758fe502092d
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    audioController: false
+    boardController: false
+    boardRoot: false
+    cameraObject: false
+    cardUi01: false
+    cardUi02: false
+    cardUi03: false
+    cardUi04: false
+    cardUi05: false
+    cardUi06: false
+    cardUi07: false
+    debugColliders: false
+    interactionController: false
+    leftCueUi: false
+    placeDistanceCm: false
+    playBarUi: false
+    playbackController: false
+    rightCueUi: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - debugColliders: false
+      placeDistanceCm: !<float> 160.000000
+      boardRoot: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      cameraObject: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      cardUi01: !<MappingBased.AssignableType_1> 00000000-0000-0000-0000-000000000000
+      cardUi02: !<MappingBased.AssignableType_2> 00000000-0000-0000-0000-000000000000
+      cardUi03: !<MappingBased.AssignableType_3> 00000000-0000-0000-0000-000000000000
+      cardUi04: !<MappingBased.AssignableType_4> 00000000-0000-0000-0000-000000000000
+      cardUi05: !<MappingBased.AssignableType_5> 00000000-0000-0000-0000-000000000000
+      cardUi06: !<MappingBased.AssignableType_6> 00000000-0000-0000-0000-000000000000
+      cardUi07: !<MappingBased.AssignableType_7> 00000000-0000-0000-0000-000000000000
+      playBarUi: !<MappingBased.AssignableType_8> 00000000-0000-0000-0000-000000000000
+      leftCueUi: !<MappingBased.AssignableType_9> 00000000-0000-0000-0000-000000000000
+      rightCueUi: !<MappingBased.AssignableType_10> 00000000-0000-0000-0000-000000000000
+      audioController: !<MappingBased.AssignableType_11> 00000000-0000-0000-0000-000000000000
+      playbackController: !<MappingBased.AssignableType_12> 00000000-0000-0000-0000-000000000000
+      boardController: !<MappingBased.AssignableType_13> 00000000-0000-0000-0000-000000000000
+      interactionController: !<MappingBased.AssignableType_14> 00000000-0000-0000-0000-000000000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - // @input bool debugColliders
+    - // @input float placeDistanceCm = 160
+    - // @input SceneObject boardRoot
+    - // @input SceneObject cameraObject
+    - // @input AssignableType_1 cardUi01
+    - // @input AssignableType_2 cardUi02
+    - // @input AssignableType_3 cardUi03
+    - // @input AssignableType_4 cardUi04
+    - // @input AssignableType_5 cardUi05
+    - // @input AssignableType_6 cardUi06
+    - // @input AssignableType_7 cardUi07
+    - // @input AssignableType_8 playBarUi
+    - // @input AssignableType_9 leftCueUi
+    - // @input AssignableType_10 rightCueUi
+    - // @input AssignableType_11 audioController
+    - // @input AssignableType_12 playbackController
+    - // @input AssignableType_13 boardController
+    - // @input AssignableType_14 interactionController

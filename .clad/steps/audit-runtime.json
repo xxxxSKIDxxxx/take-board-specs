@@ -1,0 +1,43 @@
+{
+  "step": "audit-runtime",
+  "status": "partial",
+  "errors": [],
+  "deviations": [
+    "Judged user-visible Preview 1 (SPECS 27 Interactive). Headless Preview was queried only to confirm the same roots. Preview was not refreshed or recompiled.",
+    "No meshes in this build; skipped mesh aabb comparisons. UI face sizes from FramePanelObject bounds: unyawed card 04 is 34x22 cm vs planned 32x20; play bar is 54x14 cm vs planned 52x12. Both within ~2x. Cue visuals start hidden, so 8x10 cm cue size is unverified at rest.",
+    "Yawed card object AABBs include ~42 cm InteractionPlane depth and overlap on X (card 03 max x -13.7 vs card 04 min x -17). Face FramePanels nearly meet at x=-17 and keep a visible gap. Card 04 face bottom y=-11 and play bar face top y=-13 share z~-160 with a 2 cm Y gap, so they are not coplanar-overlapping. bootstrap-scripts placement.overlaps remains empty.",
+    "TakeBoardLeftCue and TakeBoardRightCue are parented under Camera Object with local positions (-22,0,-110) and (22,0,-110). That matches the plan's view-relative cue intent.",
+    "Preview 1 camera view still shows two large translucent panels behind the play bar. Enabled RenderMeshVisuals near the board are only TakeBoard Frame panels and buttons; orthographic CaptureRuntimeView of TakeBoardRoot and of the InteractionPlaneColliderRoots does not show those panels. They are not ZZProbe debris. Identity remains unverified.",
+    "Hand A / Hand B batching warnings after the 23:35 Preview 1 reset belong to disabled InteractionKitExamples mockups; those objects are disabled at runtime.",
+    "Interaction was not gesture-probed. Duplicate Interactable registration is taken from Preview 1 logs, not from a poke timeout.",
+    "SyncKit is not installed; synckit_hygiene skipped. audit-static file-size issue on TakeBoardCutCardUI.ts is unchanged and not repeated.",
+    "Theme judged from installed UIKit 4.0 Docs/content-theme.md (System3) and the ThemeManager combobox value System3. Root ThemeManager is first, _theme System3."
+  ],
+  "retries": 0,
+  "issues": [
+    {
+      "category": "interaction",
+      "severity": "hard",
+      "file": "Assets/Scripts/TakeBoardInteractionController.ts",
+      "detail": "Preview 1 logs InteractionManager: Cannot register more than one Interactable on TakeBoardCutCard01-07. TakeBoardInteractionController.ensureCardInteractable creates an Interactable on each card in onAwake; the UIKit Frame adds another. One Interactable per card is dropped.",
+      "responsible_step": "scripts"
+    },
+    {
+      "category": "leftover-examples",
+      "severity": "soft",
+      "file": "Assets/Scene.scene",
+      "detail": "InteractionKitExamples remains an enabled scene root on disk and at runtime. Its Guide panel is enabled (InteractionKit Examples welcome Frame with Ok, I understood) at about (0, 173, -883). Showcase/UI/Interaction example groups are disabled at runtime, but the examples root and Guide are absent from the plan layout.",
+      "responsible_step": "bootstrap-scripts"
+    },
+    {
+      "category": "theme-manager",
+      "severity": "soft",
+      "file": "Assets/Scene.scene",
+      "detail": "Scene has two ThemeManagers: authored root ThemeManager first with _theme System3, plus a second ThemeManager child of InteractionKitExamples, also _theme System3. Installed UIKit 4.0 content-theme.md names System3 as the current theme.",
+      "responsible_step": "bootstrap-ui"
+    }
+  ],
+  "runtime_log_status": "clean",
+  "project_saved": true,
+  "debris_found": []
+}

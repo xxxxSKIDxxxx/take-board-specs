@@ -1,0 +1,56 @@
+- !<AssetImportMetadata/fe681128-630e-4575-9ed8-c4f3882c56c7>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> b1f47ea4-ee92-45cb-afac-9492c70c11a9
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> b1f47ea4-ee92-45cb-afac-9492c70c11a9
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 61626ce3-c524-4813-a7a1-2458185582bf
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/61626ce3-c524-4813-a7a1-2458185582bf>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 5d3fc4a0-032e-4916-a66b-2f2ea86f6433
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    chevronLeftIcon: false
+    chevronRightIcon: false
+    leftCueRoot: false
+    rightCueRoot: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - chevronLeftIcon: !<reference.Texture> 00000000-0000-0000-0000-000000000000
+      chevronRightIcon: !<reference.Texture> 00000000-0000-0000-0000-000000000000
+      leftCueRoot: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      rightCueRoot: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - // @input Asset.Texture chevronLeftIcon
+    - // @input Asset.Texture chevronRightIcon
+    - // @input SceneObject leftCueRoot
+    - // @input SceneObject rightCueRoot

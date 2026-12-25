@@ -1,0 +1,1 @@
+{"path": "Assets/Scripts/TakeBoardAudioController.ts", "role": "ButtonClick, StatusCycle, CardSnap playback.", "inputs": [], "exports": ["TakeBoardAudioController", "playButtonClick", "playStatusCycle", "playCardSnap"], "concerns": "none"}

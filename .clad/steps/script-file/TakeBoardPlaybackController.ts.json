@@ -1,0 +1,1 @@
+{"path": "Assets/Scripts/TakeBoardPlaybackController.ts", "role": "Preset timeline advance and current-cut index from sample timecodes", "inputs": [], "exports": ["TakeBoardPlaybackController"], "concerns": "none"}

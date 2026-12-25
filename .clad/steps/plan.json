@@ -1,0 +1,418 @@
+{
+  "step": "plan",
+  "status": "ok",
+  "errors": [],
+  "deviations": [
+    "Still mood visuals are listed as type image for /build-image (opaque 16:9 frames). The default asset wave has no image step; plan/ui/scripts must generate or bind Assets/GeneratedImages/<Name>.png.",
+    "Background music omitted: Take Board is a utility review tool, and a generated bed would compete with the creator's own song.",
+    "No mesh entries: cut cards, play bar, and out-of-view cue are UIKit surfaces with still textures, not 3D props.",
+    "At 160 cm the Specs binocular overlap is 75 cm wide, so a 32 cm card cannot put four full cards inside that overlap. The 160 cm arc with 2 cm gaps puts cards 03–05 (centers within ±12.2°) in the forward view, matching the brief's 3–4 cards as closely as the frozen size and 1.6 m distance allow.",
+    "Out-of-view cues are view-relative HUD at z = -110 cm, not children of the world-fixed board, so the left/right marker stays at the current view edge.",
+    "UIKit Frame default 4 cm margin would inflate each 32×20 cm card; CutCardUI must keep outer size 32×20 cm so neighboring cards keep the planned 2 cm gap."
+  ],
+  "retries": 0,
+  "tier": "interactive",
+  "theme": {
+    "style": "clean cinematic, photographic stills, crisp editorial UI",
+    "palette": "bright silver-white, keep-green, fix-orange, pale cyan glow, light readable type",
+    "mood": "focused, calm, creator review"
+  },
+  "assets": [
+    {
+      "type": "image",
+      "name": "IntroRooftop",
+      "description": "Opaque 16:9 cinematic MV still, bright additive-safe highlights: dawn city rooftop wide shot, warm gold sunrise, pale sky, silver railings, empty of identifiable people, no black crushed shadows",
+      "opaque": true
+    },
+    {
+      "type": "image",
+      "name": "VerseWindow",
+      "description": "Opaque 16:9 cinematic MV still, bright additive-safe highlights: sunlit apartment window, sheer curtains, warm interior glow, city bokeh beyond glass, empty of identifiable people",
+      "opaque": true
+    },
+    {
+      "type": "image",
+      "name": "VerseStreet",
+      "description": "Opaque 16:9 cinematic MV still, bright additive-safe highlights: night city street with vivid neon signs and wet reflections, readable midtones, no crushed black, empty of identifiable people",
+      "opaque": true
+    },
+    {
+      "type": "image",
+      "name": "ChorusClose",
+      "description": "Opaque 16:9 cinematic MV still, bright additive-safe highlights: chorus-drop close-up of a chrome microphone and stage lights, lens flare, saturated color, no identifiable face",
+      "opaque": true
+    },
+    {
+      "type": "image",
+      "name": "ChorusWide",
+      "description": "Opaque 16:9 cinematic MV still, bright additive-safe highlights: rooftop chorus wide shot, colored stage wash, open sky, light haze, empty of identifiable people",
+      "opaque": true
+    },
+    {
+      "type": "image",
+      "name": "BridgeRain",
+      "description": "Opaque 16:9 cinematic MV still, bright additive-safe highlights: rain on glass with bright city lights beyond, cool cyan and amber bokeh, readable midtones, no identifiable people",
+      "opaque": true
+    },
+    {
+      "type": "image",
+      "name": "OutroSkyline",
+      "description": "Opaque 16:9 cinematic MV still, bright additive-safe highlights: dusk skyline fade, peach and violet sky, lit windows, wide empty rooftop edge, no identifiable people",
+      "opaque": true
+    },
+    { "type": "icon", "name": "play_arrow", "description": "Play button icon" },
+    { "type": "icon", "name": "pause", "description": "Pause button icon" },
+    { "type": "icon", "name": "my_location", "description": "Place here button icon" },
+    { "type": "icon", "name": "chevron_left", "description": "Out-of-view cue pointing left" },
+    { "type": "icon", "name": "chevron_right", "description": "Out-of-view cue pointing right" },
+    { "type": "icon", "name": "pending", "description": "TODO status badge icon" },
+    { "type": "icon", "name": "check", "description": "OK / keep status badge icon" },
+    { "type": "icon", "name": "warning", "description": "FIX / needs-fix status badge icon" },
+    { "type": "sfx", "name": "ButtonClick", "description": "short crisp UI click for Play, Pause, and Place here" },
+    { "type": "sfx", "name": "StatusCycle", "description": "short two-tone UI confirm for cycling TODO to OK to FIX" },
+    { "type": "sfx", "name": "CardSnap", "description": "soft card snap when a dragged cut card is released and the arc realigns" },
+    {
+      "type": "ui",
+      "name": "TakeBoardCutCardUI",
+      "description": "World-fixed 32x20 cm 16:9 landscape cut card: section and cut number, timecode, status badge, large still mood visual, one-line memo, status-colored frame, aimed-only status button. Light text on additive display.",
+      "elements": [
+        {
+          "element": "hud-panel",
+          "name": "cutCard",
+          "description": "32 cm wide by 20 cm tall landscape card. Top-left section and cut number, top-right timecode and TODO/OK/FIX badge, center 16:9 still, bottom one-line memo. Frame white undecided, green keep, orange needs-fix. Playing card steps forward and glows.",
+          "labels": [
+            "INTRO #01",
+            "VERSE #02",
+            "VERSE #03",
+            "CHORUS #04",
+            "CHORUS #05",
+            "BRIDGE #06",
+            "OUTRO #07",
+            "0:00–0:12",
+            "0:12–0:28",
+            "0:28–0:44",
+            "0:44–1:00",
+            "1:00–1:16",
+            "1:16–1:32",
+            "1:32–1:48",
+            "TODO",
+            "OK",
+            "FIX",
+            "Sunset rooftop wide",
+            "Window light portrait",
+            "Night street walk",
+            "Chorus drop close-up",
+            "Rooftop chorus wide",
+            "Rain glass silhouette",
+            "Skyline fade wide"
+          ],
+          "container": "frame"
+        },
+        {
+          "element": "button",
+          "name": "statusButton",
+          "description": "Aimed-card-only status button, large enough to pinch from 1.6 m. Pinch cycles TODO (white) to OK (green) to FIX (orange). Hidden until the card is aimed.",
+          "labels": ["TODO", "OK", "FIX"],
+          "container": "frame",
+          "exposes": ["showStatusButton(status)", "hideStatusButton()"],
+          "emits": ["onStatusCycle"]
+        }
+      ]
+    },
+    {
+      "type": "ui",
+      "name": "TakeBoardPlayBarUI",
+      "description": "Play bar below the board with Play / Pause and Place here. Light readable labels, pinch targets sized for 1.6 m.",
+      "elements": [
+        {
+          "element": "hud-panel",
+          "name": "playBar",
+          "description": "Horizontal bar under the cut-card arc holding playback and re-place controls",
+          "labels": ["Play", "Pause", "Place here"],
+          "container": "frame"
+        },
+        {
+          "element": "button",
+          "name": "playPauseButton",
+          "description": "Primary Play / Pause toggle with play_arrow or pause icon",
+          "labels": ["Play", "Pause"],
+          "container": "frame"
+        },
+        {
+          "element": "button",
+          "name": "placeHereButton",
+          "description": "Place here button with my_location icon; repositions the whole board about 1.6 m ahead of the current view",
+          "labels": ["Place here"],
+          "container": "frame"
+        }
+      ]
+    },
+    {
+      "type": "ui",
+      "name": "TakeBoardCueUI",
+      "description": "Subtle left or right out-of-view marker, shown only while the currently playing card is outside the view.",
+      "elements": [
+        {
+          "element": "hud-panel",
+          "name": "leftCue",
+          "description": "Subtle left-edge marker with chevron_left when the playing card is off-view to the left; starts hidden",
+          "labels": ["LEFT"],
+          "container": "none",
+          "exposes": ["showLeftCue()", "hideCue()"],
+          "emits": []
+        },
+        {
+          "element": "hud-panel",
+          "name": "rightCue",
+          "description": "Subtle right-edge marker with chevron_right when the playing card is off-view to the right; starts hidden",
+          "labels": ["RIGHT"],
+          "container": "none",
+          "exposes": ["showRightCue()", "hideCue()"],
+          "emits": []
+        }
+      ]
+    }
+  ],
+  "spatial_layout": [
+    {
+      "name": "TakeBoardRoot",
+      "position_cm": { "x": 0, "y": 0, "z": 0 },
+      "size_cm": { "x": 223, "y": 42, "z": 34 },
+      "rotation_deg": { "x": 0, "y": 0, "z": 0 },
+      "parent": null,
+      "frame": "world",
+      "notes": "World-fixed board root. Place here moves this root so the arc center sits 160 cm ahead of the current view. Cards and play bar parent here. Cues do not."
+    },
+    {
+      "name": "TakeBoardMain",
+      "position_cm": { "x": 0, "y": 0, "z": 0 },
+      "size_cm": { "x": 1, "y": 1, "z": 1 },
+      "rotation_deg": { "x": 0, "y": 0, "z": 0 },
+      "parent": null,
+      "frame": "world",
+      "notes": "Main script host. No visual."
+    },
+    {
+      "name": "TakeBoardCutCard01",
+      "position_cm": { "x": -95.39, "y": 0, "z": -128.46 },
+      "size_cm": { "x": 32, "y": 20, "z": 2 },
+      "rotation_deg": { "x": 0, "y": -36.6, "z": 0 },
+      "parent": "TakeBoardRoot",
+      "frame": "world",
+      "still": "Assets/GeneratedImages/IntroRooftop.png",
+      "notes": "INTRO #01. Outer 32×20 cm including frame. Faces user. Leftmost on arc. Near TakeBoardCutCard02."
+    },
+    {
+      "name": "TakeBoardCutCard02",
+      "position_cm": { "x": -66.09, "y": 0, "z": -145.71 },
+      "size_cm": { "x": 32, "y": 20, "z": 2 },
+      "rotation_deg": { "x": 0, "y": -24.4, "z": 0 },
+      "parent": "TakeBoardRoot",
+      "frame": "world",
+      "still": "Assets/GeneratedImages/VerseWindow.png",
+      "notes": "VERSE #02. Near TakeBoardCutCard01 and TakeBoardCutCard03."
+    },
+    {
+      "name": "TakeBoardCutCard03",
+      "position_cm": { "x": -33.81, "y": 0, "z": -156.39 },
+      "size_cm": { "x": 32, "y": 20, "z": 2 },
+      "rotation_deg": { "x": 0, "y": -12.2, "z": 0 },
+      "parent": "TakeBoardRoot",
+      "frame": "world",
+      "still": "Assets/GeneratedImages/VerseStreet.png",
+      "notes": "VERSE #03. In forward view with 04 and 05."
+    },
+    {
+      "name": "TakeBoardCutCard04",
+      "position_cm": { "x": 0, "y": 0, "z": -160 },
+      "size_cm": { "x": 32, "y": 20, "z": 2 },
+      "rotation_deg": { "x": 0, "y": 0, "z": 0 },
+      "parent": "TakeBoardRoot",
+      "frame": "world",
+      "still": "Assets/GeneratedImages/ChorusClose.png",
+      "notes": "CHORUS #04. Arc center, 160 cm ahead, eye height. Near play bar below."
+    },
+    {
+      "name": "TakeBoardCutCard05",
+      "position_cm": { "x": 33.81, "y": 0, "z": -156.39 },
+      "size_cm": { "x": 32, "y": 20, "z": 2 },
+      "rotation_deg": { "x": 0, "y": 12.2, "z": 0 },
+      "parent": "TakeBoardRoot",
+      "frame": "world",
+      "still": "Assets/GeneratedImages/ChorusWide.png",
+      "notes": "CHORUS #05. In forward view with 03 and 04."
+    },
+    {
+      "name": "TakeBoardCutCard06",
+      "position_cm": { "x": 66.09, "y": 0, "z": -145.71 },
+      "size_cm": { "x": 32, "y": 20, "z": 2 },
+      "rotation_deg": { "x": 0, "y": 24.4, "z": 0 },
+      "parent": "TakeBoardRoot",
+      "frame": "world",
+      "still": "Assets/GeneratedImages/BridgeRain.png",
+      "notes": "BRIDGE #06. Appears when the user turns or steps right."
+    },
+    {
+      "name": "TakeBoardCutCard07",
+      "position_cm": { "x": 95.39, "y": 0, "z": -128.46 },
+      "size_cm": { "x": 32, "y": 20, "z": 2 },
+      "rotation_deg": { "x": 0, "y": 36.6, "z": 0 },
+      "parent": "TakeBoardRoot",
+      "frame": "world",
+      "still": "Assets/GeneratedImages/OutroSkyline.png",
+      "notes": "OUTRO #07. Rightmost on arc."
+    },
+    {
+      "name": "TakeBoardPlayBar",
+      "position_cm": { "x": 0, "y": -20, "z": -160 },
+      "size_cm": { "x": 52, "y": 12, "z": 2 },
+      "rotation_deg": { "x": 0, "y": 0, "z": 0 },
+      "parent": "TakeBoardRoot",
+      "frame": "world",
+      "notes": "Below the arc. Card bottoms at y=-10; 4 cm gap; bar center y=-20. Play/Pause and Place here targets ≥8.5 cm. Near TakeBoardCutCard04. Far from cues."
+    },
+    {
+      "name": "TakeBoardLeftCue",
+      "position_cm": { "x": -22, "y": 0, "z": -110 },
+      "size_cm": { "x": 8, "y": 10, "z": 1 },
+      "rotation_deg": { "x": 0, "y": 0, "z": 0 },
+      "parent": null,
+      "frame": "view",
+      "notes": "View-relative left-edge marker. Starts hidden. Follows camera, not TakeBoardRoot. Depth slot z=-110, in front of the board."
+    },
+    {
+      "name": "TakeBoardRightCue",
+      "position_cm": { "x": 22, "y": 0, "z": -110 },
+      "size_cm": { "x": 8, "y": 10, "z": 1 },
+      "rotation_deg": { "x": 0, "y": 0, "z": 0 },
+      "parent": null,
+      "frame": "view",
+      "notes": "View-relative right-edge marker. Starts hidden. Follows camera, not TakeBoardRoot."
+    }
+  ],
+  "script_plan": {
+    "files": [
+      "Assets/Scripts/TakeBoardMain.ts",
+      "Assets/Scripts/TakeBoardState.ts",
+      "Assets/Scripts/TakeBoardAssetManifest.ts",
+      "Assets/Scripts/TakeBoardAudioController.ts",
+      "Assets/Scripts/TakeBoardPlaybackController.ts",
+      "Assets/Scripts/TakeBoardBoardController.ts",
+      "Assets/Scripts/TakeBoardInteractionController.ts",
+      "Assets/Scripts/TakeBoardCutCardUI.ts",
+      "Assets/Scripts/TakeBoardPlayBarUI.ts",
+      "Assets/Scripts/TakeBoardCueUI.ts"
+    ],
+    "packages": ["UIKit", "InteractionKit", "InteractionKitExamples"],
+    "modules": [
+      {
+        "file": "Assets/Scripts/TakeBoardMain.ts",
+        "owns": "Lifecycle, @input validation, OnStartEvent wiring, Channel A orchestration.",
+        "must_not": "Own cut order, playback clock, or UIKit imports."
+      },
+      {
+        "file": "Assets/Scripts/TakeBoardState.ts",
+        "owns": "Seven prepared cuts, order, TODO/OK/FIX status, aimed index, playing flag, timeline seconds.",
+        "must_not": "Touch the scene or UI modules."
+      },
+      {
+        "file": "Assets/Scripts/TakeBoardAssetManifest.ts",
+        "owns": "Still paths Assets/GeneratedImages/<Name>.png, SFX paths, icon names, authored root names.",
+        "must_not": "Load or play media."
+      },
+      {
+        "file": "Assets/Scripts/TakeBoardAudioController.ts",
+        "owns": "ButtonClick, StatusCycle, CardSnap playback.",
+        "must_not": "Play a music bed or the creator song."
+      },
+      {
+        "file": "Assets/Scripts/TakeBoardPlaybackController.ts",
+        "owns": "Preset timeline advance and current-cut index from sample timecodes.",
+        "must_not": "Load MP4 or real audio."
+      },
+      {
+        "file": "Assets/Scripts/TakeBoardBoardController.ts",
+        "owns": "Arc poses, reorder snap, playing-card step-forward, Place here 160 cm ahead of current view.",
+        "must_not": "Face-follow the cards."
+      },
+      {
+        "file": "Assets/Scripts/TakeBoardInteractionController.ts",
+        "owns": "InteractionKit aim, pinch-drag reorder, status-button vs drag discrimination. Bind IK in OnStartEvent.",
+        "must_not": "Use UIKit APIs or nest the status hit target under the card Interactable."
+      },
+      {
+        "file": "Assets/Scripts/TakeBoardCutCardUI.ts",
+        "owns": "One card view; seven authored instances. Passive setters and onStatusCycle.",
+        "must_not": "Own cut order or status domain state."
+      },
+      {
+        "file": "Assets/Scripts/TakeBoardPlayBarUI.ts",
+        "owns": "Play/Pause and Place here view; emits onPlayPause and onPlaceHere.",
+        "must_not": "Move the board or advance the timeline."
+      },
+      {
+        "file": "Assets/Scripts/TakeBoardCueUI.ts",
+        "owns": "Left and right cue surfaces; showLeftCue, showRightCue, hideCue.",
+        "must_not": "Decide which card is playing."
+      }
+    ],
+    "exposure_plan": [
+      "TakeBoardMain: debugColliders, placeDistanceCm=160",
+      "TakeBoardBoardController: arcRadiusCm=160, cardGapCm=2, playStepForwardCm=5",
+      "TakeBoardPlaybackController: timeline loops at 1:48 using sample cut ranges",
+      "TakeBoardInteractionController: dragSwapThresholdCm=12",
+      "TakeBoardCutCardUI: frame colors TODO white, OK green, FIX orange; status button ≥8.5 cm",
+      "TakeBoardPlayBarUI: Play / Pause / Place here labels",
+      "TakeBoardCueUI: cue opacity"
+    ],
+    "sample_cuts": [
+      { "id": "01", "label": "INTRO #01", "timecode": "0:00–0:12", "memo": "Sunset rooftop wide", "still": "IntroRooftop" },
+      { "id": "02", "label": "VERSE #02", "timecode": "0:12–0:28", "memo": "Window light portrait", "still": "VerseWindow" },
+      { "id": "03", "label": "VERSE #03", "timecode": "0:28–0:44", "memo": "Night street walk", "still": "VerseStreet" },
+      { "id": "04", "label": "CHORUS #04", "timecode": "0:44–1:00", "memo": "Chorus drop close-up", "still": "ChorusClose" },
+      { "id": "05", "label": "CHORUS #05", "timecode": "1:00–1:16", "memo": "Rooftop chorus wide", "still": "ChorusWide" },
+      { "id": "06", "label": "BRIDGE #06", "timecode": "1:16–1:32", "memo": "Rain glass silhouette", "still": "BridgeRain" },
+      { "id": "07", "label": "OUTRO #07", "timecode": "1:32–1:48", "memo": "Skyline fade wide", "still": "OutroSkyline" }
+    ]
+  },
+  "ui_api": [
+    {
+      "path": "Assets/Scripts/TakeBoardCutCardUI.ts",
+      "class_name": "TakeBoardCutCardUI",
+      "public_methods": [
+        "setCut(cut: {id: string, sectionLabel: string, timecode: string, memo: string, stillName: string, status: \"TODO\" | \"OK\" | \"FIX\"}): void",
+        "setStatus(status: \"TODO\" | \"OK\" | \"FIX\"): void",
+        "setPlaying(playing: boolean): void",
+        "setAimed(aimed: boolean): void",
+        "showStatusButton(status: \"TODO\" | \"OK\" | \"FIX\"): void",
+        "hideStatusButton(): void",
+        "setStillTexture(texture: Texture): void"
+      ],
+      "events": [
+        "onStatusCycle: PublicApi<void>"
+      ]
+    },
+    {
+      "path": "Assets/Scripts/TakeBoardPlayBarUI.ts",
+      "class_name": "TakeBoardPlayBarUI",
+      "public_methods": [
+        "setPlaying(playing: boolean): void"
+      ],
+      "events": [
+        "onPlayPause: PublicApi<void>",
+        "onPlaceHere: PublicApi<void>"
+      ]
+    },
+    {
+      "path": "Assets/Scripts/TakeBoardCueUI.ts",
+      "class_name": "TakeBoardCueUI",
+      "public_methods": [
+        "showLeftCue(): void",
+        "showRightCue(): void",
+        "hideCue(): void"
+      ],
+      "events": []
+    }
+  ],
+  "music_included": false
+}

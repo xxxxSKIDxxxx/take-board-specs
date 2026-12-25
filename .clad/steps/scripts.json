@@ -1,0 +1,211 @@
+{
+  "step": "scripts",
+  "status": "ok",
+  "errors": [],
+  "deviations": [
+    "TakeBoardBoardController.ts existed without a FILE_RESULT fragment; inputs and exports were collected from source and written to .clad/steps/script-file/TakeBoardBoardController.ts.json.",
+    "No meshes in this build; card colliders use plan size 32x20x2 cm. aabb_applied reflects plan sizes, not mesh aabb_cm.",
+    "Left and right cues are wired as two TakeBoardCueUI instances (leftCueUi / rightCueUi) matching TakeBoardLeftCue and TakeBoardRightCue.",
+    "InteractionKit README/api-status omit Utils/Event PublicApi add/remove; Main subscribes with .add() after reading Utils/Event.ts.",
+    "AudioComponents for ButtonClick, StatusCycle, and CardSnap are created at runtime by TakeBoardAudioController rather than authored on the scene.",
+    "verify-scripts.js warned that TakeBoardCutCardUI.ts is 525 lines with no size reason; that file is UI-owned and was left unchanged.",
+    "UI signatures called from TakeBoardMain match ui.modules[]: CutCard setCut/setStatus/setPlaying/setAimed/showStatusButton/hideStatusButton/setStillTexture and onStatusCycle; PlayBar setPlaying and onPlayPause/onPlaceHere; Cue showLeftCue/showRightCue/hideCue.",
+    "Fix mode: TakeBoardInteractionController no longer creates Interactable on card roots; it retries until Frame's Interactable exists, then binds hover/trigger/drag once and sets targetingMode=3 and enableInstantDrag=true.",
+    "Fix mode: TakeBoardInteractionController binds StatusButtonHost hover/trigger after UI creates the host, keeps the parent card aimed while that host is hovered or pinched, and lingers aimed-only status buttons for 1.75s after card or status-button hover exit so a user can leave the card, land on the button, and pinch. Linger cancels if another card is aimed or a drag starts. After linger with no hover/pinch, the card unaims and the button hides. Card drag still does not cycle status.",
+    "Fix mode: TakeBoardMain.onStatusCycle no longer returns when interactionController.isDragging() is true. Status still comes only from the button's onStatusCycle. A cycle prints TakeBoardMain: status slot N -> STATUS.",
+    "Fix mode: while a card's StatusButtonHost is hovered or pinching, TakeBoardInteractionController does not begin card drag on that slot, and cancels a card pinch that already started on that slot. Card-body drag reorder is unchanged.",
+    "Fix mode: after binding each StatusButtonHost Interactable, targetingMode is set to 7 (All) so PreviewInteract Pinch and mouse click-as-pinch can fire the status-button trigger, matching the Play button. Installed InteractionKit README: targetingMode 1 Direct, 2 Indirect, 3 Direct/Indirect, 4 Poke, 7 All. AiPreviewAgentInteract troubleshooting: targetingMode 3 ignores Poke; Pinch or All (7) is required for PreviewInteract pinch/poke on a target. Card Frame Interactables stay on targetingMode 3.",
+    "Fix mode: acceptStatusCycle requires a StatusButtonHost trigger start (pinch token) since the last accepted cycle and consumes that token. There is no 2.0s idle rearm. Same-slot debounce remains 0.4s. A debounce reject still consumes the token so a leftover pinch cannot be reused by a later hover event.",
+    "PreviewInteractTool was not driven. Bind proof is Headless Preview logs after recompile."
+  ],
+  "retries": 0,
+  "scripts": [
+    {
+      "path": "Assets/Scripts/TakeBoardMain.ts",
+      "role": "entry",
+      "inputs": [
+        {"name": "debugColliders", "type": "boolean"},
+        {"name": "placeDistanceCm", "type": "number"},
+        {"name": "boardRoot", "type": "SceneObject"},
+        {"name": "cameraObject", "type": "SceneObject"},
+        {"name": "cardUi01", "type": "TakeBoardCutCardUI"},
+        {"name": "cardUi02", "type": "TakeBoardCutCardUI"},
+        {"name": "cardUi03", "type": "TakeBoardCutCardUI"},
+        {"name": "cardUi04", "type": "TakeBoardCutCardUI"},
+        {"name": "cardUi05", "type": "TakeBoardCutCardUI"},
+        {"name": "cardUi06", "type": "TakeBoardCutCardUI"},
+        {"name": "cardUi07", "type": "TakeBoardCutCardUI"},
+        {"name": "playBarUi", "type": "TakeBoardPlayBarUI"},
+        {"name": "leftCueUi", "type": "TakeBoardCueUI"},
+        {"name": "rightCueUi", "type": "TakeBoardCueUI"},
+        {"name": "audioController", "type": "TakeBoardAudioController"},
+        {"name": "playbackController", "type": "TakeBoardPlaybackController"},
+        {"name": "boardController", "type": "TakeBoardBoardController"},
+        {"name": "interactionController", "type": "TakeBoardInteractionController"}
+      ]
+    },
+    {
+      "path": "Assets/Scripts/TakeBoardState.ts",
+      "role": "state",
+      "inputs": []
+    },
+    {
+      "path": "Assets/Scripts/TakeBoardAssetManifest.ts",
+      "role": "manifest",
+      "inputs": []
+    },
+    {
+      "path": "Assets/Scripts/TakeBoardAudioController.ts",
+      "role": "audio",
+      "inputs": []
+    },
+    {
+      "path": "Assets/Scripts/TakeBoardPlaybackController.ts",
+      "role": "playback",
+      "inputs": []
+    },
+    {
+      "path": "Assets/Scripts/TakeBoardBoardController.ts",
+      "role": "board",
+      "inputs": [
+        {"name": "boardRoot", "type": "SceneObject"},
+        {"name": "cameraObject", "type": "SceneObject"},
+        {"name": "card01", "type": "SceneObject"},
+        {"name": "card02", "type": "SceneObject"},
+        {"name": "card03", "type": "SceneObject"},
+        {"name": "card04", "type": "SceneObject"},
+        {"name": "card05", "type": "SceneObject"},
+        {"name": "card06", "type": "SceneObject"},
+        {"name": "card07", "type": "SceneObject"},
+        {"name": "arcRadiusCm", "type": "number"},
+        {"name": "cardGapCm", "type": "number"},
+        {"name": "playStepForwardCm", "type": "number"}
+      ]
+    },
+    {
+      "path": "Assets/Scripts/TakeBoardInteractionController.ts",
+      "role": "interaction",
+      "inputs": [
+        {"name": "card01", "type": "SceneObject"},
+        {"name": "card02", "type": "SceneObject"},
+        {"name": "card03", "type": "SceneObject"},
+        {"name": "card04", "type": "SceneObject"},
+        {"name": "card05", "type": "SceneObject"},
+        {"name": "card06", "type": "SceneObject"},
+        {"name": "card07", "type": "SceneObject"},
+        {"name": "dragSwapThresholdCm", "type": "number"}
+      ]
+    }
+  ],
+  "recompile_status": "ok",
+  "recompile_output": {
+    "status": "succeeded",
+    "logFile": "C:/Users/akira/AppData/Local/Snap/Lens Studio/logs/LensStudioLog-2026-12-24-21-30-36-452-b75a1.txt"
+  },
+  "lifecycle_gate": "passed",
+  "fanout": {
+    "files_total": 7,
+    "files_delegated": 0,
+    "spawn_messages": 0,
+    "inline_files": [
+      "Assets/Scripts/TakeBoardInteractionController.ts"
+    ]
+  },
+  "aabb_applied": true,
+  "animation_gated": [],
+  "package_doc_provenance": {
+    "InteractionKit": {
+      "installed_version": "4.0.0",
+      "documentation_source": "installed_package_readme",
+      "docs_read": [
+        "README.md",
+        "Docs/api-status.md"
+      ],
+      "installed_source_checked": false,
+      "imports_verified": true,
+      "documentation_gaps": []
+    },
+    "AiPreviewAgentInteract": {
+      "installed_version": "4.0.0",
+      "documentation_source": "installed_package_readme",
+      "docs_read": [
+        "README.md",
+        "Docs/api-status.md",
+        "Docs/troubleshooting.md"
+      ],
+      "installed_source_checked": false,
+      "imports_verified": true,
+      "documentation_gaps": []
+    }
+  },
+  "wiring_manifest": {
+    "attach": [
+      {"script": "TakeBoardMain", "root": "TakeBoardMain"},
+      {"script": "TakeBoardBoardController", "root": "TakeBoardRoot"},
+      {"script": "TakeBoardAudioController", "root": "TakeBoardMain", "create_child": "TakeBoardAudioController"},
+      {"script": "TakeBoardPlaybackController", "root": "TakeBoardMain", "create_child": "TakeBoardPlaybackController"},
+      {"script": "TakeBoardInteractionController", "root": "TakeBoardMain", "create_child": "TakeBoardInteractionController"}
+    ],
+    "audio_components": [
+      {"host": "TakeBoardAudioController", "name": "ButtonClickSfx", "wav": "Assets/GeneratedSFX/ButtonClick.wav", "runtime_created": true},
+      {"host": "TakeBoardAudioController", "name": "StatusCycleSfx", "wav": "Assets/GeneratedSFX/StatusCycle.wav", "runtime_created": true},
+      {"host": "TakeBoardAudioController", "name": "CardSnapSfx", "wav": "Assets/GeneratedSFX/CardSnap.wav", "runtime_created": true}
+    ],
+    "wires": [
+      {"script": "TakeBoardMain", "input": "boardRoot", "target": "TakeBoardRoot"},
+      {"script": "TakeBoardMain", "input": "cameraObject", "target": "Camera"},
+      {"script": "TakeBoardMain", "input": "cardUi01", "target": "TakeBoardCutCard01"},
+      {"script": "TakeBoardMain", "input": "cardUi02", "target": "TakeBoardCutCard02"},
+      {"script": "TakeBoardMain", "input": "cardUi03", "target": "TakeBoardCutCard03"},
+      {"script": "TakeBoardMain", "input": "cardUi04", "target": "TakeBoardCutCard04"},
+      {"script": "TakeBoardMain", "input": "cardUi05", "target": "TakeBoardCutCard05"},
+      {"script": "TakeBoardMain", "input": "cardUi06", "target": "TakeBoardCutCard06"},
+      {"script": "TakeBoardMain", "input": "cardUi07", "target": "TakeBoardCutCard07"},
+      {"script": "TakeBoardMain", "input": "playBarUi", "target": "TakeBoardPlayBar"},
+      {"script": "TakeBoardMain", "input": "leftCueUi", "target": "TakeBoardLeftCue"},
+      {"script": "TakeBoardMain", "input": "rightCueUi", "target": "TakeBoardRightCue"},
+      {"script": "TakeBoardMain", "input": "audioController", "target": "TakeBoardAudioController"},
+      {"script": "TakeBoardMain", "input": "playbackController", "target": "TakeBoardPlaybackController"},
+      {"script": "TakeBoardMain", "input": "boardController", "target": "TakeBoardRoot"},
+      {"script": "TakeBoardMain", "input": "interactionController", "target": "TakeBoardInteractionController"},
+      {"script": "TakeBoardBoardController", "input": "boardRoot", "target": "TakeBoardRoot"},
+      {"script": "TakeBoardBoardController", "input": "cameraObject", "target": "Camera"},
+      {"script": "TakeBoardBoardController", "input": "card01", "target": "TakeBoardCutCard01"},
+      {"script": "TakeBoardBoardController", "input": "card02", "target": "TakeBoardCutCard02"},
+      {"script": "TakeBoardBoardController", "input": "card03", "target": "TakeBoardCutCard03"},
+      {"script": "TakeBoardBoardController", "input": "card04", "target": "TakeBoardCutCard04"},
+      {"script": "TakeBoardBoardController", "input": "card05", "target": "TakeBoardCutCard05"},
+      {"script": "TakeBoardBoardController", "input": "card06", "target": "TakeBoardCutCard06"},
+      {"script": "TakeBoardBoardController", "input": "card07", "target": "TakeBoardCutCard07"},
+      {"script": "TakeBoardInteractionController", "input": "card01", "target": "TakeBoardCutCard01"},
+      {"script": "TakeBoardInteractionController", "input": "card02", "target": "TakeBoardCutCard02"},
+      {"script": "TakeBoardInteractionController", "input": "card03", "target": "TakeBoardCutCard03"},
+      {"script": "TakeBoardInteractionController", "input": "card04", "target": "TakeBoardCutCard04"},
+      {"script": "TakeBoardInteractionController", "input": "card05", "target": "TakeBoardCutCard05"},
+      {"script": "TakeBoardInteractionController", "input": "card06", "target": "TakeBoardCutCard06"},
+      {"script": "TakeBoardInteractionController", "input": "card07", "target": "TakeBoardCutCard07"}
+    ],
+    "explicit_defaults": [
+      {"script": "TakeBoardMain", "input": "debugColliders", "value": false},
+      {"script": "TakeBoardMain", "input": "placeDistanceCm", "value": 160},
+      {"script": "TakeBoardBoardController", "input": "arcRadiusCm", "value": 160},
+      {"script": "TakeBoardBoardController", "input": "cardGapCm", "value": 2},
+      {"script": "TakeBoardBoardController", "input": "playStepForwardCm", "value": 5},
+      {"script": "TakeBoardInteractionController", "input": "dragSwapThresholdCm", "value": 12}
+    ]
+  },
+  "fix_measurements": {
+    "aim_linger_s": 1.75,
+    "status_cycle_debounce_s": 0.4,
+    "status_button_targeting_mode": 7,
+    "status_cycle_requires_pinch_token": true,
+    "status_cycle_auto_rearm": false,
+    "post_fix_bind_log": "TakeBoardInteractionController: bound Frame Interactable on 7 cards",
+    "post_fix_bind_log_at": "00:08:40.596",
+    "post_fix_status_bind_log": "TakeBoardInteractionController: bound StatusButtonHost Interactable on 7 cards",
+    "post_fix_status_bind_log_at": "00:08:41.020",
+    "status_cycle_print": "TakeBoardMain: status slot N -> STATUS",
+    "preview": "Headless Preview",
+    "log_file": "C:/Users/akira/AppData/Local/Snap/Lens Studio/logs/LensStudioLog-2026-12-24-21-30-36-452-b75a1.txt"
+  }
+}

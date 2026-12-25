@@ -1,0 +1,23 @@
+{
+  "step": "audit-static",
+  "status": "partial",
+  "errors": [],
+  "deviations": [
+    "Hard Rule 3 carve-out: found 0 matches: 0 carve-out, 0 violations.",
+    "Music playback check skipped: plan.music_included is false and no music entry was planned.",
+    "Package glyphs pause, chevron_left, and chevron_right are Texture @inputs (pauseIcon, chevronLeftIcon, chevronRightIcon), not Assets/Icons files.",
+    "Assets/Materials/Image.png and Assets/Materials/flat.graphShader are ImageMaterial.mat dependencies (texture UUID 6558e03d-c154-45e6-b347-3ee876a128c4, shader UUID 4e41a430-84e0-4c3c-bfa6-132790a2db5a), not planned experience assets.",
+    "ui.json recorded Assets/Materials/ImageMaterial.mat as absent; the file is now on disk with a .meta and TakeBoardCutCardUI requireAsset resolves.",
+    "Scene save, placement, ThemeManager, and diagnostic debris are out of scope for mode static."
+  ],
+  "retries": 0,
+  "issues": [
+    {
+      "category": "file-size",
+      "severity": "soft",
+      "file": "Assets/Scripts/TakeBoardCutCardUI.ts",
+      "detail": "TakeBoardCutCardUI.ts is 525 lines with no header-comment size reason. Threshold is >400 lines. Concerns that should split out: still loading/material fallback, header/badge layout, status button, and playing/status visual application.",
+      "responsible_step": "ui"
+    }
+  ]
+}

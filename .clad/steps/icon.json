@@ -1,0 +1,21 @@
+{
+  "step": "icon",
+  "status": "ok",
+  "errors": [],
+  "deviations": [
+    "IconSelector resolved pause, chevron_left, and chevron_right to installed Icons package textures instead of writing Assets/Icons PNGs. Those three are reported as package glyphs with Texture UUIDs; UI must declare Texture inputs and bootstrap must wire the UUIDs. Do not requireAsset a path inside the Icons package.",
+    "Installed Icons 4.0.0 ships README.md but no Docs/catalog.md; glyph names were confirmed from the README kebab-case rule and Lens Studio asset lookup."
+  ],
+  "retries": 3,
+  "imported": [
+    { "name": "play_arrow", "path": "Assets/Icons/play_arrow.png", "bytes": 5413 },
+    { "name": "pause", "path": "Iconography/Media/pause.png", "uuid": "ce968c0a-c40b-4944-8551-0db73e069849", "source": "package" },
+    { "name": "my_location", "path": "Assets/Icons/my_location.png", "bytes": 18666 },
+    { "name": "chevron_left", "path": "Iconography/Arrows/chevron-left.png", "uuid": "fc48231f-888e-42a8-a0a0-e9db2dc200b3", "source": "package" },
+    { "name": "chevron_right", "path": "Iconography/Arrows/chevron-right.png", "uuid": "8c222088-59c2-46e4-ac86-7e4ca9b08168", "source": "package" },
+    { "name": "pending", "path": "Assets/Icons/pending.png", "bytes": 13752 },
+    { "name": "check", "path": "Assets/Icons/check.png", "bytes": 6000 },
+    { "name": "warning", "path": "Assets/Icons/warning.png", "bytes": 10393 }
+  ],
+  "failed_icons": []
+}

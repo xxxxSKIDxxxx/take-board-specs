@@ -1,0 +1,47 @@
+- !<AssetImportMetadata/3af381d1-e2b0-4324-85ad-49bbe78877db>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 8f78b517-4192-4772-a4f7-04753bc9cb60
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 8f78b517-4192-4772-a4f7-04753bc9cb60
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 91023b54-c01b-4a07-9773-bd5af19f84a7
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/91023b54-c01b-4a07-9773-bd5af19f84a7>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 4145e832-06d7-4a4a-940e-b671435ecdf7
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    pauseIcon: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - pauseIcon: !<reference.Texture> 00000000-0000-0000-0000-000000000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - // @input Asset.Texture pauseIcon

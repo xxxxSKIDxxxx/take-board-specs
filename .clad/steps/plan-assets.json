@@ -1,0 +1,173 @@
+{
+  "step": "plan-assets",
+  "status": "ok",
+  "errors": [],
+  "deviations": [
+    "Still mood visuals are listed as type image for /build-image (opaque 16:9 frames). The default asset wave has no image step; plan/ui/scripts must generate or bind Assets/GeneratedImages/<Name>.png.",
+    "Background music omitted: Take Board is a utility review tool, and a generated bed would compete with the creator's own song.",
+    "No mesh entries: cut cards, play bar, and out-of-view cue are UIKit surfaces with still textures, not 3D props."
+  ],
+  "retries": 0,
+  "tier": "interactive",
+  "theme": {
+    "style": "clean cinematic, photographic stills, crisp editorial UI",
+    "palette": "bright silver-white, keep-green, fix-orange, pale cyan glow, light readable type",
+    "mood": "focused, calm, creator review"
+  },
+  "assets": [
+    {
+      "type": "image",
+      "name": "IntroRooftop",
+      "description": "Opaque 16:9 cinematic MV still, bright additive-safe highlights: dawn city rooftop wide shot, warm gold sunrise, pale sky, silver railings, empty of identifiable people, no black crushed shadows",
+      "opaque": true
+    },
+    {
+      "type": "image",
+      "name": "VerseWindow",
+      "description": "Opaque 16:9 cinematic MV still, bright additive-safe highlights: sunlit apartment window, sheer curtains, warm interior glow, city bokeh beyond glass, empty of identifiable people",
+      "opaque": true
+    },
+    {
+      "type": "image",
+      "name": "VerseStreet",
+      "description": "Opaque 16:9 cinematic MV still, bright additive-safe highlights: night city street with vivid neon signs and wet reflections, readable midtones, no crushed black, empty of identifiable people",
+      "opaque": true
+    },
+    {
+      "type": "image",
+      "name": "ChorusClose",
+      "description": "Opaque 16:9 cinematic MV still, bright additive-safe highlights: chorus-drop close-up of a chrome microphone and stage lights, lens flare, saturated color, no identifiable face",
+      "opaque": true
+    },
+    {
+      "type": "image",
+      "name": "ChorusWide",
+      "description": "Opaque 16:9 cinematic MV still, bright additive-safe highlights: rooftop chorus wide shot, colored stage wash, open sky, light haze, empty of identifiable people",
+      "opaque": true
+    },
+    {
+      "type": "image",
+      "name": "BridgeRain",
+      "description": "Opaque 16:9 cinematic MV still, bright additive-safe highlights: rain on glass with bright city lights beyond, cool cyan and amber bokeh, readable midtones, no identifiable people",
+      "opaque": true
+    },
+    {
+      "type": "image",
+      "name": "OutroSkyline",
+      "description": "Opaque 16:9 cinematic MV still, bright additive-safe highlights: dusk skyline fade, peach and violet sky, lit windows, wide empty rooftop edge, no identifiable people",
+      "opaque": true
+    },
+    { "type": "icon", "name": "play_arrow", "description": "Play button icon" },
+    { "type": "icon", "name": "pause", "description": "Pause button icon" },
+    { "type": "icon", "name": "my_location", "description": "Place here button icon" },
+    { "type": "icon", "name": "chevron_left", "description": "Out-of-view cue pointing left" },
+    { "type": "icon", "name": "chevron_right", "description": "Out-of-view cue pointing right" },
+    { "type": "icon", "name": "pending", "description": "TODO status badge icon" },
+    { "type": "icon", "name": "check", "description": "OK / keep status badge icon" },
+    { "type": "icon", "name": "warning", "description": "FIX / needs-fix status badge icon" },
+    { "type": "sfx", "name": "ButtonClick", "description": "short crisp UI click for Play, Pause, and Place here" },
+    { "type": "sfx", "name": "StatusCycle", "description": "short two-tone UI confirm for cycling TODO to OK to FIX" },
+    { "type": "sfx", "name": "CardSnap", "description": "soft card snap when a dragged cut card is released and the arc realigns" },
+    {
+      "type": "ui",
+      "name": "TakeBoardCutCardUI",
+      "description": "World-fixed 32x20 cm 16:9 landscape cut card: section and cut number, timecode, status badge, large still mood visual, one-line memo, status-colored frame, aimed-only status button. Light text on additive display.",
+      "elements": [
+        {
+          "element": "hud-panel",
+          "name": "cutCard",
+          "description": "32 cm wide by 20 cm tall landscape card. Top-left section and cut number, top-right timecode and TODO/OK/FIX badge, center 16:9 still, bottom one-line memo. Frame white undecided, green keep, orange needs-fix. Playing card steps forward and glows.",
+          "labels": [
+            "INTRO #01",
+            "VERSE #02",
+            "VERSE #03",
+            "CHORUS #04",
+            "CHORUS #05",
+            "BRIDGE #06",
+            "OUTRO #07",
+            "0:00–0:12",
+            "0:12–0:28",
+            "0:28–0:44",
+            "0:44–1:00",
+            "1:00–1:16",
+            "1:16–1:32",
+            "1:32–1:48",
+            "TODO",
+            "OK",
+            "FIX",
+            "Sunset rooftop wide",
+            "Window light portrait",
+            "Night street walk",
+            "Chorus drop close-up",
+            "Rooftop chorus wide",
+            "Rain glass silhouette",
+            "Skyline fade wide"
+          ],
+          "container": "frame"
+        },
+        {
+          "element": "button",
+          "name": "statusButton",
+          "description": "Aimed-card-only status button, large enough to pinch from 1.6 m. Pinch cycles TODO (white) to OK (green) to FIX (orange). Hidden until the card is aimed.",
+          "labels": ["TODO", "OK", "FIX"],
+          "container": "frame",
+          "exposes": ["showStatusButton(status)", "hideStatusButton()"],
+          "emits": ["onStatusCycle"]
+        }
+      ]
+    },
+    {
+      "type": "ui",
+      "name": "TakeBoardPlayBarUI",
+      "description": "Play bar below the board with Play / Pause and Place here. Light readable labels, pinch targets sized for 1.6 m.",
+      "elements": [
+        {
+          "element": "hud-panel",
+          "name": "playBar",
+          "description": "Horizontal bar under the cut-card arc holding playback and re-place controls",
+          "labels": ["Play", "Pause", "Place here"],
+          "container": "frame"
+        },
+        {
+          "element": "button",
+          "name": "playPauseButton",
+          "description": "Primary Play / Pause toggle with play_arrow or pause icon",
+          "labels": ["Play", "Pause"],
+          "container": "frame"
+        },
+        {
+          "element": "button",
+          "name": "placeHereButton",
+          "description": "Place here button with my_location icon; repositions the whole board about 1.6 m ahead of the current view",
+          "labels": ["Place here"],
+          "container": "frame"
+        }
+      ]
+    },
+    {
+      "type": "ui",
+      "name": "TakeBoardCueUI",
+      "description": "Subtle left or right out-of-view marker, shown only while the currently playing card is outside the view.",
+      "elements": [
+        {
+          "element": "hud-panel",
+          "name": "leftCue",
+          "description": "Subtle left-edge marker with chevron_left when the playing card is off-view to the left; starts hidden",
+          "labels": ["LEFT"],
+          "container": "none",
+          "exposes": ["showLeftCue()", "hideCue()"],
+          "emits": []
+        },
+        {
+          "element": "hud-panel",
+          "name": "rightCue",
+          "description": "Subtle right-edge marker with chevron_right when the playing card is off-view to the right; starts hidden",
+          "labels": ["RIGHT"],
+          "container": "none",
+          "exposes": ["showRightCue()", "hideCue()"],
+          "emits": []
+        }
+      ]
+    }
+  ]
+}

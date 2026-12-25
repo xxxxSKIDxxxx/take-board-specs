@@ -1,0 +1,42 @@
+{
+  "step": "bootstrap-ui",
+  "status": "ok",
+  "errors": [],
+  "deviations": [
+    "Reused the existing scene-root ThemeManager (first in root order, _theme System3) instead of creating a second one.",
+    "Left TakeBoardLeftCue and TakeBoardRightCue SceneObjects enabled; TakeBoardCueUI hides the cue visual on start and must not disable the host.",
+    "Left Texture @inputs pauseIcon, chevronLeftIcon, and chevronRightIcon unwired for bootstrap-scripts."
+  ],
+  "retries": 0,
+  "applies_used": 1,
+  "created_roots": [
+    "ThemeManager",
+    "TakeBoardRoot",
+    "TakeBoardCutCard01",
+    "TakeBoardCutCard02",
+    "TakeBoardCutCard03",
+    "TakeBoardCutCard04",
+    "TakeBoardCutCard05",
+    "TakeBoardCutCard06",
+    "TakeBoardCutCard07",
+    "TakeBoardPlayBar",
+    "TakeBoardLeftCue",
+    "TakeBoardRightCue"
+  ],
+  "apply_errors": [],
+  "ui_components_attached": [
+    "TakeBoardCutCard01/TakeBoardCutCardUI",
+    "TakeBoardCutCard02/TakeBoardCutCardUI",
+    "TakeBoardCutCard03/TakeBoardCutCardUI",
+    "TakeBoardCutCard04/TakeBoardCutCardUI",
+    "TakeBoardCutCard05/TakeBoardCutCardUI",
+    "TakeBoardCutCard06/TakeBoardCutCardUI",
+    "TakeBoardCutCard07/TakeBoardCutCardUI",
+    "TakeBoardPlayBar/TakeBoardPlayBarUI",
+    "TakeBoardLeftCue/TakeBoardCueUI",
+    "TakeBoardRightCue/TakeBoardCueUI"
+  ],
+  "created_assets": [
+    "Assets/Materials/ImageMaterial.mat"
+  ]
+}

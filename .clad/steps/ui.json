@@ -1,0 +1,90 @@
+{
+  "step": "ui",
+  "status": "ok",
+  "errors": [],
+  "deviations": [
+    "Cut cards keep outer size 32×20 cm by setting Frame.margin to 0.6 cm instead of the installed 2.5 cm default.",
+    "TakeBoardCueUI is attached twice (leftCueUi and rightCueUi). Each instance drives its own host so Main can show on one instance and hideCue on the other.",
+    "Package glyphs pause, chevron_left, and chevron_right are Texture @inputs with text fallbacks if bootstrap has not wired the UUIDs yet.",
+    "UI modules import InteractionKit.lspkg/Utils/Event for PublicApi events; UIKit buttons and frames still own the visuals. Global Event/PublicApi names did not type-check.",
+    "TakeBoardPlayBarUI was restored from the module author's file after a concurrent overwrite, then given the Event import so the set type-checks.",
+    "Assets/Materials/ImageMaterial.mat is absent; TakeBoardCutCardUI falls back to RoundedRectangle.texture for stills until that material exists.",
+    "Joint recompile still reports TakeBoardPlaybackController.ts getDeltaTime, which the scripts step owns. UI modules themselves type-check.",
+    "Preview attach and runtime capture are left to later bootstrap/verify steps; this step owns the UI module files only.",
+    "TakeBoardCutCardUI StatusButtonHost is a floating overlay at local (0, -5.2, 0.9) so the 9 cm aimed-only button sits in the lower card area and the card center remains a drag target."
+  ],
+  "retries": 0,
+  "modules": [
+    {
+      "path": "Assets/Scripts/TakeBoardCutCardUI.ts",
+      "class_name": "TakeBoardCutCardUI",
+      "public_methods": [
+        "setCut(cut: {id: string, sectionLabel: string, timecode: string, memo: string, stillName: string, status: \"TODO\" | \"OK\" | \"FIX\"}): void",
+        "setStatus(status: \"TODO\" | \"OK\" | \"FIX\"): void",
+        "setPlaying(playing: boolean): void",
+        "setAimed(aimed: boolean): void",
+        "showStatusButton(status: \"TODO\" | \"OK\" | \"FIX\"): void",
+        "hideStatusButton(): void",
+        "setStillTexture(texture: Texture): void"
+      ],
+      "events": ["onStatusCycle: PublicApi<void>"]
+    },
+    {
+      "path": "Assets/Scripts/TakeBoardPlayBarUI.ts",
+      "class_name": "TakeBoardPlayBarUI",
+      "public_methods": ["setPlaying(playing: boolean): void"],
+      "events": ["onPlayPause: PublicApi<void>", "onPlaceHere: PublicApi<void>"]
+    },
+    {
+      "path": "Assets/Scripts/TakeBoardCueUI.ts",
+      "class_name": "TakeBoardCueUI",
+      "public_methods": ["showLeftCue(): void", "showRightCue(): void", "hideCue(): void"],
+      "events": []
+    }
+  ],
+  "ui_packages": {
+    "UIKit": {
+      "installed_version": "4.0.0",
+      "contract": "installed UIKit docs",
+      "imports_verified": true
+    },
+    "InteractionKit": {
+      "installed_version": "4.0.0"
+    }
+  },
+  "package_doc_provenance": {
+    "UIKit": {
+      "installed_version": "4.0.0",
+      "documentation_source": "installed_package_readme",
+      "docs_read": [
+        "README.md",
+        "Docs/cheat-sheet.md",
+        "Docs/layout.md"
+      ],
+      "installed_source_checked": false,
+      "imports_verified": true,
+      "documentation_gaps": []
+    },
+    "InteractionKit": {
+      "installed_version": "4.0.0",
+      "documentation_source": "installed_package_readme",
+      "docs_read": [
+        "README.md"
+      ],
+      "installed_source_checked": false,
+      "imports_verified": true,
+      "documentation_gaps": []
+    }
+  },
+  "icons_used": [
+    "Assets/Icons/play_arrow.png",
+    "Assets/Icons/my_location.png",
+    "Assets/Icons/pending.png",
+    "Assets/Icons/check.png",
+    "Assets/Icons/warning.png",
+    "pause Texture input",
+    "chevronLeftIcon Texture input",
+    "chevronRightIcon Texture input"
+  ],
+  "text_only_fallbacks": ["Pause", "<", ">"]
+}
